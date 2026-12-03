@@ -1,4 +1,5 @@
 import { historial } from "../lib/pipeline.ts";
+import { Historico, Titulo } from "./historico.tsx";
 
 export const dynamic = "force-dynamic";
 
@@ -70,11 +71,17 @@ export default async function Pagina() {
 
   return (
     <main>
-      <nav><strong>En vivo</strong><a href="/analisis">Ver análisis y gráficas →</a></nav>
-      <header>
+      <nav>
+        <strong>IFS · predicción diaria</strong>
+        <div>
+          <a href="#hoy">Hoy</a><a href="#rendimiento">Rendimiento</a><a href="#meses">Mejores meses</a>
+          <a href="#mercado">Mercado</a><a href="#fallos">Fallos</a><a href="#vivo">En vivo</a>
+        </div>
+      </nav>
+      <header className="portada" id="hoy">
         <p className="antetitulo">Intercorp Financial Services · Bolsa de Valores de Lima</p>
-        <h1>Predicción diaria frente al mercado</h1>
-        <p className="sub">Cada día el modelo dice si la acción subirá, quedará estable o bajará, y luego se compara con lo que pasó.</p>
+        <h1>¿La acción subirá, quedará estable o bajará?</h1>
+        <p className="sub">Un modelo lo predice cada día. Aquí se ve qué dice ahora y cuánto ha acertado.</p>
       </header>
 
       {error && <p className="aviso">No se pudo leer la base de datos.</p>}
@@ -83,7 +90,7 @@ export default async function Pagina() {
       {ultima && (
         <section className="panel destacado">
           <div>
-            <p className="etiqueta">Sesión siguiente al {fecha(ultima.fecha_decision)}</p>
+            <p className="etiqueta">1 · Predicción para la sesión siguiente al {fecha(ultima.fecha_decision)}</p>
             <p className={`veredicto ${ultima.prediccion.toLowerCase()}`}>
               <i aria-hidden>{FLECHA[ultima.prediccion]}</i> {ultima.prediccion}
             </p>
@@ -102,7 +109,10 @@ export default async function Pagina() {
         </section>
       )}
 
-      <h2>Marcador en la realidad</h2>
+      <Historico />
+
+      <section id="vivo">
+        <Titulo paso="6" pregunta="¿Y en la vida real?" respuesta={validas.length ? `Acertó ${aciertos("prediccion")} de ${validas.length} sesiones publicadas antes de abrir el mercado.` : "Todavía no hay sesiones comprobadas en vivo: se irán acumulando cada día."} />
       <section className="cifras">
         <div className="panel"><p className="etiqueta">Modelo</p><p className="cifra">{marcador("prediccion")}</p><p className="nota">{validas.length ? `${aciertos("prediccion")} de ${validas.length} sesiones` : "aún sin sesiones comprobadas"}</p></div>
         <div className="panel"><p className="etiqueta">Regla de Nueva York</p><p className="cifra">{marcador("regla")}</p><p className="nota">{validas.length ? `${aciertos("regla")} de ${validas.length} sesiones` : "aún sin sesiones comprobadas"}</p></div>
@@ -110,19 +120,6 @@ export default async function Pagina() {
       </section>
       <section className="panel"><Evolucion filas={validas} /></section>
 
-      <h2>Prueba histórica: aciertos en 283 sesiones</h2>
-      <section className="panel">
-        {([["Ensamble (este modelo)", 0.4982, "propio"], ["LightGBM solo", 0.4912, ""], ["Regla de Nueva York", 0.4735, ""], ["Mañana como hoy", 0.3428, ""], ["Clase más frecuente", 0.2827, ""]] as const).map(([n, v, c]) => (
-          <div className={`barra ancha ${c}`} key={n}>
-            <span>{n}</span>
-            <div className="pista"><div className="relleno" style={{ width: `${v * 100}%` }} /></div>
-            <strong>{pct(v)}</strong>
-          </div>
-        ))}
-        <p className="nota">De junio de 2025 a diciembre de 2026. El ensamble se eligió después de ver esta prueba y su ventaja sobre la regla no es concluyente.</p>
-      </section>
-
-      <h2>Historial</h2>
       <section className="panel tabla">
         <table>
           <thead><tr><th>Datos hasta</th><th>Sesión predicha</th><th>Modelo</th><th>Regla</th><th>Qué pasó</th><th>Resultado</th></tr></thead>
@@ -145,7 +142,9 @@ export default async function Pagina() {
         </table>
       </section>
 
-      <h2>Cómo funciona</h2>
+      </section>
+
+      <h2 className="aparte">Cómo funciona</h2>
       <section className="cifras pasos">
         <div className="panel"><p className="etiqueta">1. Datos</p><p>Precios de IFS en Lima y en Nueva York, convertidos en 41 variables.</p></div>
         <div className="panel"><p className="etiqueta">2. Ensamble</p><p>Regresión logística, Random Forest, XGBoost y LightGBM promedian sus probabilidades.</p></div>
@@ -153,7 +152,7 @@ export default async function Pagina() {
       </section>
 
       <footer>
-        Proyecto académico de investigación. No es una recomendación de inversión. ·{" "}
+        Las secciones 2 a 5 son una prueba retrospectiva de 283 sesiones (jun. 2025 a dic. 2026), no predicciones publicadas en vivo; los mejores meses se conocen solo después. Proyecto académico de investigación. No es una recomendación de inversión. ·{" "}
         <a href="https://github.com/milith0kun/intercorp-predictive-ai">Código y metodología</a> ·{" "}
         <a href="/api/historial">API</a>
       </footer>

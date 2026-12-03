@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import datos from "../../datos/historico.json";
-
-export const metadata = { title: "Análisis de la prueba histórica · IFS" };
+import datos from "../datos/historico.json";
 
 type Dia = {
   fecha: string; real: string; modelo: string; regla: string;
@@ -16,6 +14,8 @@ const signo = (v: number) => `${v > 0 ? "+" : ""}${num(100 * v, 2)} %`;
 const fecha = (f: string, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>
   new Date(`${f}T00:00:00Z`).toLocaleDateString("es-PE", { ...o, timeZone: "UTC" });
 const mes = (m: string) => fecha(`${m}-01`, { month: "short", year: "2-digit" });
+
+const mesLargo = (m: string) => fecha(`${m}-01`, { month: "long", year: "numeric" });
 
 const acierta = (d: Dia, c: "modelo" | "regla" = "modelo") => d[c] === d.real;
 const tasa = (v: Dia[], c: "modelo" | "regla" = "modelo") => v.filter((d) => acierta(d, c)).length / v.length;
@@ -63,7 +63,7 @@ function Lineas({ series, fechas, min, max, marcas, formato, etiqueta, referenci
         {marcas.map((v) => (
           <g key={v}>
             <line x1={IZQ} x2={DER} y1={y(v)} y2={y(v)} className="rejilla" />
-            <text x={IZQ - 6} y={y(v) + 3} textAnchor="end">{formato(v)}</text>
+            <text x={IZQ - 6} y={y(v) + 3} textAnchor="end">{Math.round(v * 100)} %</text>
           </g>
         ))}
         {referencia !== undefined && <line x1={IZQ} x2={DER} y1={y(referencia)} y2={y(referencia)} className="azar" />}
@@ -126,13 +126,22 @@ const Barra = ({ nombre, valor, detalle }: { nombre: ReactNode; valor: number; d
   </div>
 );
 
-export default function Analisis() {
+export const Titulo = ({ paso, pregunta, respuesta }: { paso: string; pregunta: string; respuesta: string }) => (
+  <header className="titulo">
+    <b aria-hidden>{paso}</b>
+    <div><h2>{pregunta}</h2><p>{respuesta}</p></div>
+  </header>
+);
+
+const COMPARACION = [
+  ["Este modelo", 0.4982, "propio"], ["LightGBM solo", 0.4912, ""], ["Regla de Nueva York", 0.4735, ""],
+  ["Mañana como hoy", 0.3428, ""], ["Decir siempre lo mismo", 0.2827, ""],
+] as const;
+
+export function Historico() {
   const n = dias.length;
   const aciertos = dias.filter((d) => acierta(d)).length;
 
-  let am = 0, ar = 0;
-  const acumModelo = dias.map((d, i) => (am += acierta(d) ? 1 : 0) / (i + 1));
-  const acumRegla = dias.map((d, i) => (ar += acierta(d, "regla") ? 1 : 0) / (i + 1));
   const V = 30;
   const movil = (c: "modelo" | "regla") => dias.slice(V - 1).map((_, i) => tasa(dias.slice(i, i + V), c));
   const movilModelo = movil("modelo");
@@ -151,43 +160,42 @@ export default function Analisis() {
     nombre, v: dias.filter((d) => new Date(`${d.fecha}T00:00:00Z`).getUTCDay() === i + 1),
   }));
 
+  const porClase = (c: string) => Math.round(100 * tasa(dias.filter((d) => d.real === c)));
+  const deCien = Math.round((100 * aciertos) / n);
+
   return (
-    <main>
-      <nav><a href="/">← En vivo</a><strong>Análisis histórico</strong></nav>
-      <header>
-        <p className="antetitulo">Prueba retrospectiva · {fecha(dias[0].fecha)} a {fecha(dias.at(-1)!.fecha)}</p>
-        <h1>¿Cómo le fue al modelo?</h1>
-        <p className="sub">Cada predicción se hizo solo con datos anteriores a la sesión (walk-forward). No son predicciones publicadas en vivo.</p>
-      </header>
-
-      <section className="cifras cuatro">
-        <div className="panel"><p className="etiqueta">Accuracy</p><p className="cifra">{pct(aciertos / n)}</p><p className="nota">{aciertos} de {n} sesiones</p></div>
-        <div className="panel"><p className="etiqueta">Precision macro</p><p className="cifra">{pct(precision("modelo"))}</p><p className="nota">regla: {pct(precision("regla"))}</p></div>
-        <div className="panel"><p className="etiqueta">Frente a la regla</p><p className="cifra">{signo(tasa(dias) - tasa(dias, "regla")).replace("%", "pts")}</p><p className="nota">ventaja no concluyente</p></div>
-        <div className="panel"><p className="etiqueta">Mejor racha</p><p className="cifra">{largas[0].length}</p><p className="nota">aciertos seguidos</p></div>
+    <>
+      <section id="rendimiento">
+        <Titulo paso="2" pregunta="¿Qué tan bueno es?" respuesta={`Acierta ${deCien} de cada 100 días. Es mejor que adivinar, pero falla la otra mitad.`} />
+        <div className="dos">
+          <div className="panel">
+            <div className="cien" role="img" aria-label={`${deCien} de cada 100 sesiones acertadas`}>
+              {Array.from({ length: 100 }, (_, i) => <i key={i} className={i < deCien ? "si" : ""} style={{ animationDelay: `${i * 8}ms` }} />)}
+            </div>
+            <p className="nota">Cada cuadro es 1 de cada 100 sesiones. Pintados: aciertos ({aciertos} de {n} en total).</p>
+          </div>
+          <div className="panel">
+            <p className="etiqueta">Comparado con otras formas de predecir</p>
+            {COMPARACION.map(([nombre, v, c]) => (
+              <div className={`barra ancha ${c}`} key={nombre}>
+                <span>{nombre}</span>
+                <div className="pista"><div className="relleno" style={{ width: `${v * 100}%` }} /></div>
+                <strong>{pct(v)}</strong>
+              </div>
+            ))}
+            <p className="nota">La ventaja sobre la regla de Nueva York es pequeña y no es concluyente. El modelo se eligió después de ver esta prueba.</p>
+          </div>
+        </div>
+        <div className="cifras tres">
+          <div className="panel"><p className="etiqueta">Accuracy</p><p className="cifra">{pct(aciertos / n)}</p><p className="nota">de todas las predicciones, cuántas acertó</p></div>
+          <div className="panel"><p className="etiqueta">Precision macro</p><p className="cifra">{pct(precision("modelo"))}</p><p className="nota">cuando anuncia una clase, cuántas veces ocurre (regla: {pct(precision("regla"))})</p></div>
+          <div className="panel"><p className="etiqueta">Mejor racha</p><p className="cifra">{largas[0].length}</p><p className="nota">aciertos seguidos</p></div>
+        </div>
       </section>
 
-      <h2>Aciertos acumulados</h2>
-      <section className="panel">
-        <Lineas etiqueta="Aciertos acumulados del modelo y de la regla" fechas={dias.map((d) => d.fecha)}
-          series={[{ nombre: "Regla de Nueva York", clase: "regla", valores: acumRegla }, { nombre: "Modelo", clase: "modelo", valores: acumModelo }]}
-          min={0} max={1} marcas={[0, 0.25, 0.5, 0.75, 1]} formato={pct} referencia={1 / 3} />
-        <p className="nota">Las primeras sesiones oscilan mucho porque el promedio tiene pocos datos.</p>
-      </section>
-
-      <h2>Rendimiento por rachas: últimas {V} sesiones</h2>
-      <section className="panel">
-        <Lineas etiqueta="Aciertos en ventanas de 30 sesiones" fechas={dias.slice(V - 1).map((d) => d.fecha)}
-          series={[{ nombre: "Regla de Nueva York", clase: "regla", valores: movil("regla") }, { nombre: "Modelo", clase: "modelo", valores: movilModelo }]}
-          min={0} max={1} marcas={[0, 0.25, 0.5, 0.75, 1]} formato={pct} referencia={1 / 3} />
-        <p className="nota">El modelo se movió entre {pct(Math.min(...movilModelo))} y {pct(Math.max(...movilModelo))} según el periodo.</p>
-      </section>
-
-      <h2>Precio de IFS en Lima y resultado de cada predicción</h2>
-      <section className="panel"><Precio /></section>
-
-      <h2>Mes a mes</h2>
-      <section className="panel">
+      <section id="meses">
+        <Titulo paso="3" pregunta="¿Cuándo le fue mejor?" respuesta={`Su mejor mes fue ${mesLargo(mejores[0].m)} (${pct(mejores[0].modelo)}) y el peor ${mesLargo(peores[0].m)} (${pct(peores[0].modelo)}).`} />
+        <div className="panel">
         <div className="leyenda"><span><b className="punto acierto" /> Modelo</span><span><b className="punto regla" /> Regla</span></div>
         <svg viewBox={`0 0 ${ANCHO} 215`} role="img" aria-label="Aciertos por mes">
           {[0, 0.25, 0.5, 0.75, 1].map((v) => (
@@ -208,8 +216,7 @@ export default function Analisis() {
             );
           })}
         </svg>
-      </section>
-
+        </div>
       <section className="dos">
         {([["Mejores meses", mejores], ["Peores meses", peores]] as const).map(([titulo, lista]) => (
           <div className="panel" key={titulo}>
@@ -219,8 +226,8 @@ export default function Analisis() {
         ))}
       </section>
 
-      <h2>Día por día</h2>
-      <section className="panel">
+        <div className="panel separado">
+          <p className="etiqueta">Día por día</p>
         <div className="leyenda"><span><b className="punto acierto" /> Acierto</span><span><b className="punto fallo" /> Fallo</span></div>
         {meses.map((m) => (
           <div className="calendario" key={m.m}>
@@ -236,10 +243,28 @@ export default function Analisis() {
           </div>
         ))}
         <p className="nota">Mejores rachas: {largas.map((r) => `${r.length} seguidos (${fecha(r[0].fecha)} a ${fecha(r.at(-1)!.fecha)})`).join("; ")}.</p>
+        </div>
       </section>
 
-      <h2>Los 10 días de mayor movimiento</h2>
-      <section className="panel tabla">
+      <section id="mercado">
+        <Titulo paso="4" pregunta="¿Cómo se vio en el mercado?" respuesta="El rendimiento cambia mucho según el periodo: no es estable." />
+        <div className="panel">
+          <p className="etiqueta">Precio de IFS en Lima (US$) y resultado de cada predicción</p>
+          <Precio />
+        </div>
+        <div className="panel separado">
+          <p className="etiqueta">Aciertos en las últimas {V} sesiones, a lo largo del tiempo</p>
+        <Lineas etiqueta="Aciertos en ventanas de 30 sesiones" fechas={dias.slice(V - 1).map((d) => d.fecha)}
+          series={[{ nombre: "Regla de Nueva York", clase: "regla", valores: movil("regla") }, { nombre: "Modelo", clase: "modelo", valores: movilModelo }]}
+          min={0} max={1} marcas={[0, 0.25, 0.5, 0.75, 1]} formato={pct} referencia={1 / 3} />
+          <p className="nota">El modelo se movió entre {pct(Math.min(...movilModelo))} y {pct(Math.max(...movilModelo))}.</p>
+        </div>
+      </section>
+
+      <section id="fallos">
+        <Titulo paso="5" pregunta="¿Dónde falla?" respuesta={`Reconoce ${porClase("Sube")} de cada 100 subidas y ${porClase("Baja")} de cada 100 bajadas, pero solo ${porClase("Estable")} de cada 100 días estables.`} />
+        <div className="panel tabla">
+          <p className="etiqueta">Los 10 días en que más se movió la acción</p>
         <table>
           <thead><tr><th>Sesión</th><th>Variación</th><th>Real</th><th>Modelo</th><th>Regla</th><th>Resultado del modelo</th></tr></thead>
           <tbody>
@@ -252,9 +277,9 @@ export default function Analisis() {
           </tbody>
         </table>
         <p className="nota">El modelo acertó {grandes.filter((d) => acierta(d)).length} de estos 10; la regla, {grandes.filter((d) => acierta(d, "regla")).length}.</p>
-      </section>
-
-      <h2>Dónde acierta y dónde falla</h2>
+        </div>
+        <details>
+          <summary>Ver detalle técnico: matriz de confusión, confianza y día de la semana</summary>
       <section className="dos">
         <div className="panel tabla">
           <p className="etiqueta">Matriz de confusión</p>
@@ -296,11 +321,8 @@ export default function Analisis() {
         </div>
       </section>
 
-      <footer>
-        Los mejores meses y rachas se conocen solo después: no indican que se repitan. El ensamble se eligió tras ver esta prueba.
-        No hay simulación de ganancias ni recomendación de inversión. ·{" "}
-        <a href="https://github.com/milith0kun/intercorp-predictive-ai">Código y metodología</a>
-      </footer>
-    </main>
+        </details>
+      </section>
+    </>
   );
 }
