@@ -108,3 +108,5 @@ h2.aparte { margin-top: 56px; }
 dt { font-weight: 700; } dd { margin: 0 0 10px; color: var(--suave); }
 #guia .cifras + .panel { margin-top: 0; }
 .cifras.pares { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+.cuando { font-size: 1.15rem; font-weight: 600; margin-top: 8px; }
+.cuando b { background: var(--texto); color: var(--panel); border-radius: 6px; padding: 2px 8px; margin-right: 6px; font-size: .85rem; }

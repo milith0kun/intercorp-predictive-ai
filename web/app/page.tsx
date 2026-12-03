@@ -14,6 +14,17 @@ type Fila = {
 const pct = (v: number) => `${(100 * v).toLocaleString("es-PE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
 const fecha = (f: string) =>
   new Date(`${f}T00:00:00Z`).toLocaleDateString("es-PE", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+/** Día al que corresponde la predicción y si es hoy (hora de Lima). Sin precio aún: siguiente día de lunes a viernes. */
+function diaPredicho(f: Fila) {
+  const d = new Date(`${f.sesion_predicha ?? f.fecha_decision}T00:00:00Z`);
+  if (!f.sesion_predicha) do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() % 6 === 0);
+  const iso = d.toISOString().slice(0, 10);
+  const lima = (ms: number) => new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Lima" });
+  const cuando = iso === lima(Date.now()) ? "HOY" : iso === lima(Date.now() + 86_400_000) ? "MAÑANA" : iso < lima(Date.now()) ? "YA PASÓ" : "PRÓXIMA";
+  const nombre = d.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  return { cuando, nombre };
+}
+
 const FLECHA: Record<string, string> = { Sube: "▲", Estable: "●", Baja: "▼" };
 
 const Clase = ({ valor }: { valor: string }) => (
@@ -92,11 +103,13 @@ export default async function Pagina() {
       {ultima && (
         <section className="panel destacado">
           <div>
-            <p className="etiqueta">1 · Lo que cree el modelo para el día de bolsa siguiente al {fecha(ultima.fecha_decision)}</p>
+            <p className="etiqueta">1 · Predicción del modelo</p>
+            <p className="cuando"><b>{diaPredicho(ultima).cuando}</b> {diaPredicho(ultima).nombre}</p>
             <p className={`veredicto ${ultima.prediccion.toLowerCase()}`}>
               <i aria-hidden>{FLECHA[ultima.prediccion]}</i> {ultima.prediccion}
             </p>
             <p>Cree que el precio <strong>{ultima.prediccion === "Sube" ? "subirá" : ultima.prediccion === "Baja" ? "bajará" : "casi no se moverá"}</strong>. No es seguro.</p>
+            <p className="nota">Hecha con precios hasta el {fecha(ultima.fecha_decision)}. Si ese día es feriado, vale para el siguiente día de bolsa.</p>
             <p className="nota">Comparar solo con el precio de Nueva York, sin modelo, dice: <Clase valor={ultima.regla} /></p>
           </div>
           <div className="barras">
