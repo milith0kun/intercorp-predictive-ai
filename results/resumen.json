@@ -1,0 +1,161 @@
+{
+  "versiones": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0"
+  },
+  "datos_hasta": "2026-12-01",
+  "sesiones": 3743,
+  "etiquetas": 3213,
+  "candidatos": 72,
+  "entregado": "Voto 4 · F",
+  "primero_en_validacion": "LightGBM · F",
+  "mejor_tradicional": "Reg. logística · F · móvil 750",
+  "diseno_anterior": "Voto árboles · B",
+  "hiperparametros": {
+    "Reg. logística": {
+      "C": 0.003,
+      "class_weight": null
+    },
+    "Random Forest": {
+      "max_depth": 6,
+      "min_samples_leaf": 20
+    },
+    "XGBoost": {
+      "max_depth": 3,
+      "learning_rate": 0.01
+    },
+    "LightGBM": {
+      "num_leaves": 4,
+      "min_child_samples": 30
+    }
+  },
+  "validacion": {
+    "Voto 4 · F": {
+      "accuracy": 0.45791583166332667,
+      "precision_macro": 0.4304851787562674
+    },
+    "LightGBM · F": {
+      "accuracy": 0.4619238476953908,
+      "precision_macro": 0.4404235885445487
+    },
+    "Reg. logística · F · móvil 750": {
+      "accuracy": 0.44789579158316634,
+      "precision_macro": 0.4286577449315889
+    },
+    "Voto árboles · B": {
+      "accuracy": 0.3847695390781563,
+      "precision_macro": 0.40727782325570594
+    },
+    "Base: mayoritaria": {
+      "accuracy": 0.2725450901803607,
+      "precision_macro": 0.09084836339345358
+    },
+    "Base: persistencia": {
+      "accuracy": 0.343687374749499,
+      "precision_macro": 0.340126182351478
+    },
+    "Base: regla brecha NYSE": {
+      "accuracy": 0.40681362725450904,
+      "precision_macro": 0.4633738453701712
+    }
+  },
+  "n_validacion": 998,
+  "importancia_grupos": {
+    "Calendario": 0.23,
+    "Liquidez": 0.53,
+    "Precio e indicadores": 1.14,
+    "IFS en NYSE": 8.62
+  },
+  "n_prueba": 283,
+  "prueba": {
+    "Voto 4 · F": {
+      "accuracy": 0.49823321554770317,
+      "precision_macro": 0.50481242895036,
+      "ic95_accuracy": [
+        0.4275618374558304,
+        0.5795053003533569
+      ],
+      "ic95_precision": [
+        0.4082611933412349,
+        0.61224320668346
+      ]
+    },
+    "LightGBM · F": {
+      "accuracy": 0.4911660777385159,
+      "precision_macro": 0.4800916180226525,
+      "ic95_accuracy": [
+        0.42402826855123676,
+        0.5689929328621903
+      ],
+      "ic95_precision": [
+        0.39681071912353916,
+        0.5714985151138325
+      ]
+    },
+    "Reg. logística · F · móvil 750": {
+      "accuracy": 0.4734982332155477,
+      "precision_macro": 0.4824655573447844,
+      "ic95_accuracy": [
+        0.4169611307420495,
+        0.5441696113074205
+      ],
+      "ic95_precision": [
+        0.3049391675522085,
+        0.6593463765874447
+      ]
+    },
+    "Voto árboles · B": {
+      "accuracy": 0.3745583038869258,
+      "precision_macro": 0.38324863768638884,
+      "ic95_accuracy": [
+        0.31095406360424027,
+        0.4275618374558304
+      ],
+      "ic95_precision": [
+        0.3201597776240095,
+        0.43199875954521816
+      ]
+    },
+    "Base: mayoritaria": {
+      "accuracy": 0.2826855123674912,
+      "precision_macro": 0.09422850412249706,
+      "ic95_accuracy": [
+        0.21554770318021202,
+        0.3462897526501767
+      ],
+      "ic95_precision": [
+        0.071849234393404,
+        0.1154299175500589
+      ]
+    },
+    "Base: persistencia": {
+      "accuracy": 0.34275618374558303,
+      "precision_macro": 0.34956957611419853,
+      "ic95_accuracy": [
+        0.2862190812720848,
+        0.392226148409894
+      ],
+      "ic95_precision": [
+        0.2905293415933155,
+        0.39543630904625776
+      ]
+    },
+    "Base: regla brecha NYSE": {
+      "accuracy": 0.4734982332155477,
+      "precision_macro": 0.5071452346406419,
+      "ic95_accuracy": [
+        0.42402826855123676,
+        0.5300353356890459
+      ],
+      "ic95_precision": [
+        0.45553052173112196,
+        0.5665908715985455
+      ]
+    }
+  },
+  "minutos_ejecucion": 5.5
+}

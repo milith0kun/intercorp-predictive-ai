@@ -1,0 +1,77 @@
+{
+  "versiones": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0"
+  },
+  "datos_hasta": "2026-12-01",
+  "sesiones": 3743,
+  "etiquetas": 3213,
+  "candidatos": 72,
+  "seleccionado": "LightGBM · E · móvil 750",
+  "mejor_tradicional": "Reg. logística · F · móvil 750",
+  "mejor_ensamble": "Voto 4 · E",
+  "diseno_anterior": "Voto árboles · B",
+  "hiperparametros": {
+    "Reg. logística": {
+      "C": 0.003,
+      "class_weight": null
+    },
+    "Random Forest": {
+      "max_depth": 10,
+      "min_samples_leaf": 5
+    },
+    "XGBoost": {
+      "max_depth": 3,
+      "learning_rate": 0.01
+    },
+    "LightGBM": {
+      "num_leaves": 4,
+      "min_child_samples": 30
+    }
+  },
+  "validacion": {
+    "LightGBM · E · móvil 750": {
+      "accuracy": 0.45691382765531063,
+      "precision_macro": 0.44175327985127466
+    },
+    "Reg. logística · F · móvil 750": {
+      "accuracy": 0.4468937875751503,
+      "precision_macro": 0.4157536072821524
+    },
+    "Voto 4 · E": {
+      "accuracy": 0.4619238476953908,
+      "precision_macro": 0.4324566212256676
+    },
+    "Voto árboles · B": {
+      "accuracy": 0.3877755511022044,
+      "precision_macro": 0.40431231116390837
+    },
+    "Base: mayoritaria": {
+      "accuracy": 0.2725450901803607,
+      "precision_macro": 0.09084836339345358
+    },
+    "Base: persistencia": {
+      "accuracy": 0.343687374749499,
+      "precision_macro": 0.340126182351478
+    },
+    "Base: regla brecha NYSE": {
+      "accuracy": 0.40681362725450904,
+      "precision_macro": 0.4633738453701712
+    }
+  },
+  "n_validacion": 998,
+  "importancia_grupos": {
+    "Calendario": 0.3,
+    "Macro (BCRP)": 0.63,
+    "Empresas de la BVL": 0.73,
+    "Liquidez": 0.84,
+    "Precio e indicadores": 1.24,
+    "Mercados internacionales": 1.5,
+    "IFS en NYSE": 9.32
+  },
+  "minutos_ejecucion": 3.7
+}

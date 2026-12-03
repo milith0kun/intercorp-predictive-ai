@@ -1,0 +1,13 @@
+# Versiones con las que se obtuvieron las cifras de referencia (las de Google Colab
+# el 2 de diciembre de 2026). Python 3.13. Semilla: 42. Hilos: 2.
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.16.3
+xgboost==3.4.1
+lightgbm==4.6.0
+matplotlib==3.10.0
+joblib==1.6.0
+nbformat==5.11.1
+nbclient==0.10.4
+ipykernel

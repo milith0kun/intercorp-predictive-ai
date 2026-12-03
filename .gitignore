@@ -1,0 +1,11 @@
+# Entornos y cachés locales
+.venv/
+.tmp-colab/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Salidas del notebook fuera del proyecto y descargas a medias
+resultados/
+resultados_ifs.zip
+*.parcial

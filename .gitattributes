@@ -1,0 +1,6 @@
+# Los datos se guardan byte a byte para que sus huellas SHA-256 coincidan
+data/** -text
+
+*.joblib binary
+*.png binary
+*.zip binary
