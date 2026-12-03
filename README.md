@@ -8,16 +8,67 @@ diciembre de 2026.
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milith0kun/intercorp-predictive-ai/blob/main/notebooks/IFS_prediccion_colab.ipynb)
 
+**Página en vivo: <https://ifs-en-vivo.72.60.114.137.nip.io>**
+
 ## Contenido
 
 | Para | Ir a |
 |---|---|
+| Mostrar la página | [La página en vivo](#la-página-en-vivo) |
 | Entenderlo en un minuto | [El proyecto en un minuto](#el-proyecto-en-un-minuto) |
 | Explicar el fundamento | [Marco teórico](#marco-teórico) |
 | Mostrar las cifras | [Resultados](#resultados) · [Qué aportó cada componente](#qué-aportó-cada-componente) |
 | Responder preguntas | [Limitaciones](#limitaciones) · [Preguntas frecuentes](#preguntas-frecuentes) |
 | Ejecutar o revisar archivos | [Ejecutar en Google Colab](#ejecutar-en-google-colab) · [Dónde ver cada cosa](#dónde-ver-cada-cosa) |
 | Citar | [Referencias](#referencias) |
+
+## La página en vivo
+
+<https://ifs-en-vivo.72.60.114.137.nip.io>
+
+![Predicción del día](docs/img/app_hoy.png)
+
+Se lee de arriba abajo; el menú salta a cada parte.
+
+| N.º | Sección | Qué responde |
+|---|---|---|
+| 1 | Predicción del modelo | para qué día es, qué dice y cuánto se inclina por cada opción |
+| 2 | No entiendo de bolsa | qué significa la señal, qué no significa y qué revisar antes de invertir |
+| 3 | US$ 1000 | qué habría pasado siguiendo al modelo, con y sin costos |
+| 4 | ¿Qué tan bueno es? | aciertos frente a otras formas de predecir |
+| 5 | ¿Cuándo le fue mejor? | mes a mes y día por día |
+| 6 | En el mercado | precio de la acción con cada acierto y fallo |
+| 7 | ¿Dónde falla? | por clase y en los días de mayor movimiento |
+| 8 | En vivo | predicciones guardadas y lo que pasó después |
+
+**Cómo mostrarla en dos minutos**
+
+1. Sección 1: «Esto dice el modelo para el próximo día de bolsa».
+2. Sección 4: «Acierta cerca de 50 de cada 100; al azar serían unos 33».
+3. Sección 7: «Lo que peor reconoce son los días estables».
+4. Sección 3: «Acertar no es lo mismo que ganar dinero».
+5. Sección 8: «Desde ahora se comprueba cada día con el mercado real».
+
+Las secciones 2 a 7 se basan en la prueba histórica de 283 sesiones. Solo la 8 contiene predicciones
+guardadas en vivo, y la 1 muestra la más reciente. Las capturas son del 3 de diciembre de 2026.
+
+### Simulación con US$ 1000
+
+![Simulación de inversión](docs/img/app_dinero.png)
+
+Comprando en la apertura cuando el modelo dice «Sube» y vendiendo al cierre del mismo día (junio de
+2025 a diciembre de 2026), US$ 1000 terminan en **934** sin costos, **523** con 0,2 % por operación y
+**218** con 0,5 %. Comprar al inicio y esperar termina en **1417**. Los costos son escenarios de
+ejemplo; no se incluyen dividendos, impuestos ni liquidez.
+
+Cómo está construida y cómo desplegarla: [web/README.md](web/README.md).
+
+## ¿Es un problema de series temporales?
+
+Sí: son precios ordenados por fecha y se predice lo que viene después. Se resuelve como
+**clasificación supervisada**: el historial se convierte en variables (rezagos, medias móviles,
+volatilidad) y se valida con *walk-forward*, sin mezclar fechas. No se probaron modelos clásicos de
+series temporales como ARIMA.
 
 ## El proyecto en un minuto
 
@@ -134,7 +185,7 @@ Esto muestra asociación predictiva, **no causalidad**.
 ## Limitaciones
 
 - **Acertar la clase no equivale a ganar dinero.** El precio de Lima puede estar atrasado y no ser
-  operable, y no se incluyen costos.
+  operable. La [simulación](#simulación-con-us-1000) de apertura a cierre termina en pérdida.
 - La predicción supone conocer el cierre de Nueva York del día *t*.
 - El modelo casi no reconoce los días estables (recall de 13,8 %).
 - La prueba final ya se miró: no sirve para evaluar de forma independiente cambios futuros.
@@ -269,7 +320,8 @@ titular de algún dato y quieres que se retire, abre un *issue*.
 
 Estado del arte ampliado y antecedentes, sistema multiagente, noticias y hechos de importancia,
 estados financieros, regímenes de mercado, ARIMA/GARCH, Deep Learning, modelos fundacionales,
-grafos, SHAP, Optuna, dashboard y prueba prospectiva.
+grafos, SHAP y Optuna. La prueba en vivo ya empezó, pero aún no tiene sesiones suficientes para sacar
+conclusiones.
 
 ## Referencias
 
@@ -308,7 +360,3 @@ Diez investigaciones de 2026 relacionadas: [investigaciones.md](docs/investigaci
 ---
 
 Proyecto de investigación. No es una recomendación de inversión.
-
-## App en vivo
-
-Predicción diaria frente a la bolsa, en Next.js y PostgreSQL: [web/](web/README.md).
