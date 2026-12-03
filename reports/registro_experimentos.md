@@ -63,3 +63,20 @@ validación, no como prueba.
   ventanas de 500, 1 000 o 1 500 sesiones.
 
 **Decisión:** el modelo entregado no cambia.
+
+## Ronda 5 (solo validación, 998 sesiones)
+
+CatBoost y red multicapa como votantes. Criterio fijado antes: cambiar solo si el límite inferior del
+IC 95 % de la diferencia en accuracy es mayor que 0. La referencia da 45,69 / 42,76 (y no 45,79 / 43,05)
+porque se usaron versiones de librerías algo distintas.
+
+| Candidato | Accuracy | Precision macro | Diferencia en accuracy (IC 95 %) |
+|---|---|---|---|
+| Voto 4 (actual) | 45,69 | 42,76 | referencia |
+| Voto 5 con red multicapa | 46,39 | 45,01 | +0,7 (−1,1 a +2,2) |
+| Voto 6 con CatBoost y red | 46,19 | 44,36 | +0,5 (−0,9 a +1,8) |
+| Voto 5 con CatBoost | 45,79 | 42,94 | +0,1 (−0,6 a +0,8) |
+| CatBoost solo | 45,49 | 42,68 | −0,2 (−1,8 a +1,7) |
+| CatBoost en lugar de XGBoost | 44,99 | 41,98 | −0,7 (−1,7 a +0,3) |
+
+Ninguno cumple el criterio: el modelo no cambia. Código: `experiments/ronda5_validacion.py`.

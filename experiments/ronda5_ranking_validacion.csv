@@ -1,0 +1,7 @@
+candidato,accuracy,precision_macro,dif_acc_vs_ref,ic95_inf,ic95_sup
+Voto 4 (actual),45.69,42.76,0.0,0.0,0.0
+CatBoost solo,45.49,42.68,-0.2,-1.8,1.7
+Voto 5 con CatBoost,45.79,42.94,0.1,-0.6,0.8
+Voto 5 con red multicapa,46.39,45.01,0.7,-1.1,2.21
+Voto 6 con CatBoost y red,46.19,44.36,0.5,-0.9,1.8
+"Voto 4, CatBoost en lugar de XGBoost",44.99,41.98,-0.7,-1.7,0.3
