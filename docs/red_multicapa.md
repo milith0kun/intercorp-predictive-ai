@@ -10,6 +10,8 @@ Con los datos conocidos de una sesión, anticipar la siguiente: **Sube** (más d
 
 ## 2. Arquitectura
 
+![Red multicapa 41-16-3 con un ejemplo](img/red_multicapa.png)
+
 ```mermaid
 flowchart LR
     E["Entrada<br/>41 variables"] --> P["Preparación<br/>mediana y escalado"]
