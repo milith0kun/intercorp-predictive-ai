@@ -1,6 +1,8 @@
 # Debian (no Alpine): onnxruntime-node necesita glibc
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
+# no descargar los binarios de GPU
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 COPY package.json package-lock.json ./
 RUN npm ci --no-fund --no-audit
 COPY . .
