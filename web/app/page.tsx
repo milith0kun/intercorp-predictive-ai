@@ -70,6 +70,7 @@ export default async function Pagina() {
 
   return (
     <main>
+      <nav><strong>En vivo</strong><a href="/analisis">Ver análisis y gráficas →</a></nav>
       <header>
         <p className="antetitulo">Intercorp Financial Services · Bolsa de Valores de Lima</p>
         <h1>Predicción diaria frente al mercado</h1>

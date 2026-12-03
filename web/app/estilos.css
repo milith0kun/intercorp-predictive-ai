@@ -53,3 +53,27 @@ a { color: var(--sube); }
 .barra.ancha .relleno { background: var(--estable); }
 .barra.ancha.propio { font-weight: 600; }
 .barra.ancha.propio .relleno { background: var(--modelo); }
+nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+nav a { text-decoration: none; font-weight: 600; }
+.cifras.cuatro { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 14px; margin-top: 14px; }
+.serie.precio { stroke: var(--suave); stroke-width: 1.2; }
+.azar { stroke: var(--suave); stroke-dasharray: 4 4; }
+.muestra.azar { background: var(--suave); }
+.zona { fill: transparent; }
+.zona:hover { fill: var(--suave); fill-opacity: .25; }
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+.punto.acierto { background: var(--modelo); } .punto.fallo { background: var(--borde); } .punto.regla { background: var(--regla); }
+circle.acierto, rect.acierto { fill: var(--modelo); }
+circle.fallo { fill: var(--panel); stroke: var(--suave); }
+rect.regla { fill: var(--regla); }
+.barra.grupo { grid-template-columns: 100px 1fr 62px 46px; margin: 10px 0 0; }
+.barra.grupo .relleno { background: var(--modelo); }
+.barra.grupo small { color: var(--suave); text-align: right; }
+.calendario { display: grid; grid-template-columns: 62px 1fr 56px; gap: 10px; align-items: center; margin-bottom: 4px; font-size: .8rem; }
+.calendario div { display: flex; flex-wrap: wrap; gap: 2px; }
+.calendario i { width: 19px; height: 19px; border-radius: 4px; font: 10px/19px system-ui, sans-serif; text-align: center; }
+.calendario i.acierto { background: var(--modelo); color: var(--panel); font-weight: 700; }
+.calendario i.fallo { background: var(--borde); color: var(--suave); }
+.calendario strong { text-align: right; }
+.matriz td { text-align: center; font-weight: 700; }
