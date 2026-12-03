@@ -98,23 +98,27 @@ flowchart LR
 
 ## Marco teórico
 
-El proyecto busca anticipar si la acción de Intercorp Financial Services (IFS) en la Bolsa de Valores
-de Lima **subirá** (más de +0,55 %), quedará **estable** o **bajará** (menos de −0,50 %) en la sesión
-siguiente, lo que constituye un problema de clasificación supervisada de tres clases. Según la hipótesis
-del mercado eficiente (Fama, 1970), los precios ya reflejan la información disponible, por lo que
-predecirlos es difícil y cualquier ventaja debe comprobarse con datos que el modelo no haya visto. Sin
-embargo, cuando una acción cotiza en varios mercados, la información puede incorporarse antes en uno de
-ellos (Hasbrouck, 1995); como IFS cotiza en Lima y en Nueva York, el precio de Lima podría ir detrás. Por
-eso se calculan 41 variables con información conocida hasta el día de la predicción: rendimientos, medias
-móviles exponenciales, wavelet de Haar, RSI, volatilidad, liquidez, calendario y la diferencia de precio
-con Nueva York. Con ellas se entrenan cuatro modelos: una regresión logística, que es la referencia
-lineal; Random Forest, que promedia muchos árboles de decisión independientes (Breiman, 2001); y XGBoost
-(Chen y Guestrin, 2016) y LightGBM (Ke et al., 2017), que construyen árboles en cadena para corregir los
-errores anteriores. El ensamble promedia las probabilidades de los cuatro (voto suave) y elige la clase
-más probable, ya que combinar modelos que se equivocan de forma distinta puede reducir el error
-(Dietterich, 2000). Se valida con *walk-forward*, entrenando siempre con el pasado y prediciendo el
-futuro, y se mide con *accuracy* (proporción de aciertos) y *precision macro* (acierto medio de las tres
-clases cuando el modelo las predice).
+El modelo usado es un **ensamble por voto suave** de cuatro clasificadores supervisados (regresión
+logística, Random Forest, XGBoost y LightGBM) que predice si la acción de Intercorp Financial Services
+(IFS) en la Bolsa de Valores de Lima **subirá** (más de +0,55 %), quedará **estable** o **bajará**
+(menos de −0,50 %) en la sesión siguiente. Recibe 41 variables calculadas solo con información
+disponible el día de la predicción (rendimientos, medias móviles exponenciales, wavelet de Haar, RSI,
+volatilidad, liquidez, calendario y la diferencia de precio de IFS entre Nueva York y Lima); cada
+clasificador estima la probabilidad de las tres clases, se promedian las cuatro estimaciones y se elige
+la clase más alta. La regresión logística capta relaciones lineales (Cox, 1958), Random Forest promedia
+árboles independientes (Breiman, 2001), XGBoost y LightGBM encadenan árboles que corrigen errores
+anteriores (Chen y Guestrin, 2016; Ke et al., 2017), y combinar los cuatro reduce la dependencia de uno
+solo (Dietterich, 2000). La diferencia principal con el diseño anterior, un ensamble de XGBoost, Random
+Forest y LightGBM con 196 registros de cuatro empresas y evaluado en 15 sesiones, es que ahora se
+incorpora la cotización de IFS en Nueva York, que aporta información de precio antes de que Lima la
+refleje (Hasbrouck, 1995), se añade la regresión logística y se evalúa en 283 sesiones. La validación
+es *walk-forward*: el modelo se reentrena cada 63 sesiones solo con resultados ya conocidos y predice
+las siguientes. En la prueba de junio de 2025 a diciembre de 2026 obtuvo **49,82 % de *accuracy* y
+50,48 % de *precision macro***, frente a 37,46 % y 38,32 % del diseño anterior reimplementado y 34,28 %
+y 34,96 % de repetir el resultado del día previo. Queda validado que supera a ambos en esa prueba
+histórica; **no** queda validado que supere a la regla simple de comparar Nueva York con Lima (47,35 % y
+50,71 %), que alcance el 60,00 % reportado antes ni que genere ganancias. El ensamble se eligió como
+entrega después de ver la prueba, por lo que su cifra es algo optimista.
 
 Explicación detallada, con fórmulas y ejemplos: [marco_teorico_detallado.md](docs/marco_teorico_detallado.md).
 
