@@ -9,3 +9,9 @@ __pycache__/
 resultados/
 resultados_ifs.zip
 *.parcial
+
+# App web
+web/node_modules/
+web/.next/
+web/.env*
+!web/.env.example
