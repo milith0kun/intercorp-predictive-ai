@@ -109,7 +109,7 @@ export default async function Pagina() {
               <i aria-hidden>{FLECHA[ultima.prediccion]}</i> {ultima.prediccion}
             </p>
             <p>Cree que el precio <strong>{ultima.prediccion === "Sube" ? "subirá" : ultima.prediccion === "Baja" ? "bajará" : "casi no se moverá"}</strong>. No es seguro.</p>
-            <p className="nota">Hecha con precios hasta el {fecha(ultima.fecha_decision)}. Si ese día es feriado, vale para el siguiente día de bolsa.</p>
+            <p className="nota">Hecha con precios hasta el {fecha(ultima.fecha_decision)}. Si el día de arriba es feriado, vale para el siguiente día de bolsa.</p>
             <p className="nota">Comparar solo con el precio de Nueva York, sin modelo, dice: <Clase valor={ultima.regla} /></p>
           </div>
           <div className="barras">
