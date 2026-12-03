@@ -43,3 +43,23 @@ validación, no como prueba.
 - Variables intradía de NYSE.
 - Apilado y pesos aprendidos frente al voto simple: sin ventaja clara.
 - Diseño del ensamble anterior: 38,48 / 40,73 en validación y 37,46 / 38,32 en la prueba.
+
+## Ronda 4 (3 de diciembre de 2026): intentos de mejora, solo en validación
+
+24 variantes nuevas frente al ensamble entregado, sin evaluar la prueba final. Código:
+[ronda4_validacion.py](../experiments/ronda4_validacion.py); tabla completa:
+[ronda4_ranking_validacion.csv](../experiments/ronda4_ranking_validacion.csv).
+
+| Variante | Accuracy | Precision macro |
+|---|---|---|
+| Ensamble entregado (referencia) | 45,79 | 43,05 |
+| LightGBM con variables nuevas de la brecha y mercados externos del día | 46,69 | 43,62 |
+| Ensamble con esas mismas variables | 46,29 | 43,09 |
+| Ensamble mezclado al 15 % con la regla de la brecha | 43,69 | 46,58 |
+
+- La mayor ganancia en accuracy es de 0,9 puntos (IC 95 % de −1,3 a +2,8): **no concluyente**.
+- Mezclar con la regla de la brecha sube la precision y baja la accuracy.
+- No mejoraron: ExtraTrees, HistGradientBoosting, SVM, KNN, MLP, LDA, ponderar las clases ni las
+  ventanas de 500, 1 000 o 1 500 sesiones.
+
+**Decisión:** el modelo entregado no cambia.
