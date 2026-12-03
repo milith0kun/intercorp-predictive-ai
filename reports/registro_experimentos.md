@@ -80,3 +80,16 @@ porque se usaron versiones de librerías algo distintas.
 | CatBoost en lugar de XGBoost | 44,99 | 41,98 | −0,7 (−1,7 a +0,3) |
 
 Ninguno cumple el criterio: el modelo no cambia. Código: `experiments/ronda5_validacion.py`.
+
+### Ronda 5, comprobación (`experiments/ronda5_demostracion.py`)
+
+- Con la red como quinto voto cambian 109 de 998 predicciones: 46 aciertos solo con la red y 39 solo sin
+  ella (McNemar exacto, p = 0,52). Pierde en 2022 y 2025.
+- Con otras cinco semillas de la red, la accuracy queda entre 44,79 % y 45,69 %: ninguna supera al actual.
+
+### Defecto encontrado en los datos (pendiente de corregir)
+
+Yahoo trae 13 filas de IFS en Nueva York del 1 al 18 de julio de 2019 con cierre fijo 38,50 y volumen 0,
+anteriores al primer día negociado (19 de julio). Sin ellas, en validación el ensamble actual da
+45,99 / 43,26 (antes 45,69 / 42,76, mismas versiones) y sumar la red ya no mejora (−0,2 en accuracy).
+El modelo entregado y las cifras publicadas todavía incluyen esas filas.
