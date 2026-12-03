@@ -308,3 +308,7 @@ Diez investigaciones de 2026 relacionadas: [investigaciones.md](docs/investigaci
 ---
 
 Proyecto de investigación. No es una recomendación de inversión.
+
+## App en vivo
+
+Predicción diaria frente a la bolsa, en Next.js y PostgreSQL: [web/](web/README.md).

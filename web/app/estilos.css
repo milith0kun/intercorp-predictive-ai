@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; --borde: #8884; --suave: #8886; }
+body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 860px; padding: 24px 16px; line-height: 1.5; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.tarjeta { border: 1px solid var(--borde); border-radius: 10px; padding: 14px 16px; }
+.grande { font-size: 2rem; font-weight: 700; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--borde); padding: 6px 8px; text-align: left; white-space: nowrap; }
+small { opacity: .75; }
