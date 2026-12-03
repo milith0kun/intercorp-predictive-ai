@@ -1,4 +1,5 @@
 import { historial } from "../lib/pipeline.ts";
+import datos from "../datos/historico.json";
 import { Dinero, QueHago } from "./guia.tsx";
 import { Historico, Titulo } from "./historico.tsx";
 
@@ -91,13 +92,15 @@ export default async function Pagina() {
       {ultima && (
         <section className="panel destacado">
           <div>
-            <p className="etiqueta">1 · Predicción para la sesión siguiente al {fecha(ultima.fecha_decision)}</p>
+            <p className="etiqueta">1 · Lo que cree el modelo para el día de bolsa siguiente al {fecha(ultima.fecha_decision)}</p>
             <p className={`veredicto ${ultima.prediccion.toLowerCase()}`}>
               <i aria-hidden>{FLECHA[ultima.prediccion]}</i> {ultima.prediccion}
             </p>
-            <p className="nota">La regla simple de Nueva York dice: <Clase valor={ultima.regla} /></p>
+            <p>Cree que el precio <strong>{ultima.prediccion === "Sube" ? "subirá" : ultima.prediccion === "Baja" ? "bajará" : "casi no se moverá"}</strong>. No es seguro.</p>
+            <p className="nota">Comparar solo con el precio de Nueva York, sin modelo, dice: <Clase valor={ultima.regla} /></p>
           </div>
           <div className="barras">
+            <p className="etiqueta">Cuánto se inclina por cada opción</p>
             {([["Sube", ultima.p_sube], ["Estable", ultima.p_estable], ["Baja", ultima.p_baja]] as const).map(([n, p]) => (
               <div className="barra" key={n}>
                 <span>{n}</span>
@@ -105,7 +108,10 @@ export default async function Pagina() {
                 <strong>{pct(p)}</strong>
               </div>
             ))}
-            <p className="nota">Probabilidades del ensamble, sin calibrar.</p>
+            <p className="nota">
+              Las tres suman 100 %. Gana la barra más larga. No son una garantía: en la prueba, cuando el modelo dijo «{ultima.prediccion}», ocurrió{" "}
+              {Math.round((100 * datos.filter((d) => d.modelo === ultima.prediccion && d.real === ultima.prediccion).length) / datos.filter((d) => d.modelo === ultima.prediccion).length)} de cada 100 veces.
+            </p>
           </div>
         </section>
       )}
