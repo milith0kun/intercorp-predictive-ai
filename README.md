@@ -67,6 +67,8 @@ clases cuando el modelo las predice).
 
 Explicación detallada, con fórmulas y ejemplos: [marco_teorico_detallado.md](docs/marco_teorico_detallado.md).
 
+Investigaciones relacionadas, con resumen y enlace: [investigaciones.md](docs/investigaciones.md).
+
 ## Resultados
 
 Prueba final: 283 sesiones, de junio de 2025 a diciembre de 2026.
@@ -270,6 +272,8 @@ estados financieros, regímenes de mercado, ARIMA/GARCH, Deep Learning, modelos 
 grafos, SHAP, Optuna, dashboard y prueba prospectiva.
 
 ## Referencias
+
+Diez investigaciones de 2026 relacionadas: [investigaciones.md](docs/investigaciones.md).
 
 - Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32.
   <https://doi.org/10.1023/A:1010933404324>
