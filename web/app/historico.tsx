@@ -166,7 +166,7 @@ export function Historico() {
   return (
     <>
       <section id="rendimiento">
-        <Titulo paso="2" pregunta="¿Qué tan bueno es?" respuesta={`Acierta ${deCien} de cada 100 días. Es mejor que adivinar, pero falla la otra mitad.`} />
+        <Titulo paso="4" pregunta="¿Qué tan bueno es?" respuesta={`Acierta ${deCien} de cada 100 días. Es mejor que adivinar, pero falla la otra mitad.`} />
         <div className="dos">
           <div className="panel">
             <div className="cien" role="img" aria-label={`${deCien} de cada 100 sesiones acertadas`}>
@@ -187,14 +187,14 @@ export function Historico() {
           </div>
         </div>
         <div className="cifras tres">
-          <div className="panel"><p className="etiqueta">Accuracy</p><p className="cifra">{pct(aciertos / n)}</p><p className="nota">de todas las predicciones, cuántas acertó</p></div>
-          <div className="panel"><p className="etiqueta">Precision macro</p><p className="cifra">{pct(precision("modelo"))}</p><p className="nota">cuando anuncia una clase, cuántas veces ocurre (regla: {pct(precision("regla"))})</p></div>
+          <div className="panel"><p className="etiqueta">Aciertos (accuracy)</p><p className="cifra">{pct(aciertos / n)}</p><p className="nota">de todas las predicciones, cuántas acertó</p></div>
+          <div className="panel"><p className="etiqueta">Fiabilidad del anuncio (precision macro)</p><p className="cifra">{pct(precision("modelo"))}</p><p className="nota">cuando anuncia una clase, cuántas veces ocurre (regla: {pct(precision("regla"))})</p></div>
           <div className="panel"><p className="etiqueta">Mejor racha</p><p className="cifra">{largas[0].length}</p><p className="nota">aciertos seguidos</p></div>
         </div>
       </section>
 
       <section id="meses">
-        <Titulo paso="3" pregunta="¿Cuándo le fue mejor?" respuesta={`Su mejor mes fue ${mesLargo(mejores[0].m)} (${pct(mejores[0].modelo)}) y el peor ${mesLargo(peores[0].m)} (${pct(peores[0].modelo)}).`} />
+        <Titulo paso="5" pregunta="¿Cuándo le fue mejor?" respuesta={`Su mejor mes fue ${mesLargo(mejores[0].m)} (${pct(mejores[0].modelo)}) y el peor ${mesLargo(peores[0].m)} (${pct(peores[0].modelo)}).`} />
         <div className="panel">
         <div className="leyenda"><span><b className="punto acierto" /> Modelo</span><span><b className="punto regla" /> Regla</span></div>
         <svg viewBox={`0 0 ${ANCHO} 215`} role="img" aria-label="Aciertos por mes">
@@ -247,7 +247,7 @@ export function Historico() {
       </section>
 
       <section id="mercado">
-        <Titulo paso="4" pregunta="¿Cómo se vio en el mercado?" respuesta="El rendimiento cambia mucho según el periodo: no es estable." />
+        <Titulo paso="6" pregunta="¿Cómo se vio en el mercado?" respuesta="El rendimiento cambia mucho según el periodo: no es estable." />
         <div className="panel">
           <p className="etiqueta">Precio de IFS en Lima (US$) y resultado de cada predicción</p>
           <Precio />
@@ -262,7 +262,7 @@ export function Historico() {
       </section>
 
       <section id="fallos">
-        <Titulo paso="5" pregunta="¿Dónde falla?" respuesta={`Reconoce ${porClase("Sube")} de cada 100 subidas y ${porClase("Baja")} de cada 100 bajadas, pero solo ${porClase("Estable")} de cada 100 días estables.`} />
+        <Titulo paso="7" pregunta="¿Dónde falla?" respuesta={`Reconoce ${porClase("Sube")} de cada 100 subidas y ${porClase("Baja")} de cada 100 bajadas, pero solo ${porClase("Estable")} de cada 100 días estables.`} />
         <div className="panel tabla">
           <p className="etiqueta">Los 10 días en que más se movió la acción</p>
         <table>

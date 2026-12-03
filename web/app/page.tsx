@@ -1,4 +1,5 @@
 import { historial } from "../lib/pipeline.ts";
+import { Dinero, QueHago } from "./guia.tsx";
 import { Historico, Titulo } from "./historico.tsx";
 
 export const dynamic = "force-dynamic";
@@ -74,7 +75,7 @@ export default async function Pagina() {
       <nav>
         <strong>IFS · predicción diaria</strong>
         <div>
-          <a href="#hoy">Hoy</a><a href="#rendimiento">Rendimiento</a><a href="#meses">Mejores meses</a>
+          <a href="#hoy">Hoy</a><a href="#guia">¿Qué hago?</a><a href="#dinero">Mi dinero</a><a href="#rendimiento">Rendimiento</a><a href="#meses">Mejores meses</a>
           <a href="#mercado">Mercado</a><a href="#fallos">Fallos</a><a href="#vivo">En vivo</a>
         </div>
       </nav>
@@ -109,10 +110,12 @@ export default async function Pagina() {
         </section>
       )}
 
+      <QueHago senal={ultima?.prediccion} />
+      <Dinero />
       <Historico />
 
       <section id="vivo">
-        <Titulo paso="6" pregunta="¿Y en la vida real?" respuesta={validas.length ? `Acertó ${aciertos("prediccion")} de ${validas.length} sesiones publicadas antes de abrir el mercado.` : "Todavía no hay sesiones comprobadas en vivo: se irán acumulando cada día."} />
+        <Titulo paso="8" pregunta="¿Y en la vida real?" respuesta={validas.length ? `Acertó ${aciertos("prediccion")} de ${validas.length} sesiones publicadas antes de abrir el mercado.` : "Todavía no hay sesiones comprobadas en vivo: se irán acumulando cada día."} />
       <section className="cifras">
         <div className="panel"><p className="etiqueta">Modelo</p><p className="cifra">{marcador("prediccion")}</p><p className="nota">{validas.length ? `${aciertos("prediccion")} de ${validas.length} sesiones` : "aún sin sesiones comprobadas"}</p></div>
         <div className="panel"><p className="etiqueta">Regla de Nueva York</p><p className="cifra">{marcador("regla")}</p><p className="nota">{validas.length ? `${aciertos("regla")} de ${validas.length} sesiones` : "aún sin sesiones comprobadas"}</p></div>
@@ -152,7 +155,7 @@ export default async function Pagina() {
       </section>
 
       <footer>
-        Las secciones 2 a 5 son una prueba retrospectiva de 283 sesiones (jun. 2025 a dic. 2026), no predicciones publicadas en vivo; los mejores meses se conocen solo después. Proyecto académico de investigación. No es una recomendación de inversión. ·{" "}
+        Las secciones 2 a 7 una prueba retrospectiva de 283 sesiones (jun. 2025 a dic. 2026), no predicciones publicadas en vivo; los mejores meses se conocen solo después. Proyecto académico de investigación. No es una recomendación de inversión. ·{" "}
         <a href="https://github.com/milith0kun/intercorp-predictive-ai">Código y metodología</a> ·{" "}
         <a href="/api/historial">API</a>
       </footer>

@@ -28,6 +28,8 @@ const dias = csv("../results/predicciones.csv").filter((f) => f.periodo === "pru
     modelo: f.prediccion,
     regla: b > 0.0055 ? "Sube" : b < -0.005 ? "Baja" : "Estable",
     confianza: Math.max(...p),
+    // lo que sí se puede operar: comprar en la apertura y vender al cierre de la sesión predicha
+    intradia: bvl.find((b) => b.date === f.sesion_predicha)!.open > 0 ? cierre[t + 1] / bvl.find((b) => b.date === f.sesion_predicha)!.open - 1 : null,
     cierre: cierre[t + 1],
     cambio: cierre[t + 1] / cierre[t] - 1,
   };
