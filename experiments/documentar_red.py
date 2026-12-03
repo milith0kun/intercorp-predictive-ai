@@ -75,10 +75,8 @@ def que(c):
 
 num = lambda v: "sin dato" if np.isnan(v) else f"{v:.4f}".replace(".", ",")
 pct = lambda v: f"{100 * v:.1f} %".replace(".", ",")
-filas = "
-".join(f"| {i + 1} | `{c}` | {que(c)} | {num(x.iloc[0, i])} | {num(z[0, i])} |" for i, c in enumerate(F))
-ocultas = "
-".join(f"| h{i + 1} | {num(v)} | " + " | ".join(num(w) for w in mlp.coefs_[1][i]) + " |" for i, v in enumerate(h))
+filas = "\n".join(f"| {i + 1} | `{c}` | {que(c)} | {num(x.iloc[0, i])} | {num(z[0, i])} |" for i, c in enumerate(F))
+ocultas = "\n".join(f"| h{i + 1} | {num(v)} | " + " | ".join(num(w) for w in mlp.coefs_[1][i]) + " |" for i, v in enumerate(h))
 fecha = str(dia.date())
 n_par = sum(w.size for w in mlp.coefs_) + sum(b.size for b in mlp.intercepts_)
 
@@ -173,6 +171,5 @@ Con pocos datos memoriza; desde unas 1000 sesiones deja de mejorar.
 - Kingma, D. P., y Ba, J. (2015). Adam. *ICLR*. <https://arxiv.org/abs/1412.6980>
 - Grinsztajn, L., Oyallon, E., y Varoquaux, G. (2022). *NeurIPS*. <https://arxiv.org/abs/2207.08815>
 """
-salida.write_text(md, encoding="utf-8", newline="
-")
+salida.write_text(md, encoding="utf-8", newline="\n")
 print(fecha, len(entrenamiento), n_par, [pct(v) for v in p], NOMBRES3[p.argmax()], real_dia)
